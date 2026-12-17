@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Version>0.1.0</Version>
+    <Authors>BowConditionHUD contributors</Authors>
+    <MelonDir Condition="'$(MelonDir)' == ''">$(MSBuildProjectDirectory)/.local/MelonLoader/net6</MelonDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <Reference Include="MelonLoader" HintPath="$(MelonDir)/MelonLoader.dll" Private="false" />
+    <AssemblyAttribute Include="MelonLoader.MelonInfoAttribute">
+      <_Parameter1>typeof(BowConditionHUD.BowHudMod)</_Parameter1>
+      <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
+      <_Parameter2>$(AssemblyName)</_Parameter2>
+      <_Parameter3>$(Version)</_Parameter3>
+      <_Parameter4>$(Authors)</_Parameter4>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <Target Name="CheckLoader" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MelonDir)/MelonLoader.dll')" Text="Extract the MelonLoader x64 archive into .local or set -p:MelonDir=.../MelonLoader/net6." />
+  </Target>
+</Project>

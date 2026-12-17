@@ -1,0 +1,34 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - loader: '0.7.2'
+            sha256: 5cedb66dc5595de19fd4dd6b4c178440da293c6d7f511e14bdf0fea407c9a1f7
+          - loader: '0.7.3'
+            sha256: 5b2b2f3d1cd42b59ec886c5bdc2663edae87a0097a4f4a8f58c0965a99dda416
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Fetch and verify public loader
+        run: |
+          curl -fLsS --retry 3 "https://github.com/LavaGang/MelonLoader/releases/download/v${{ matrix.loader }}/MelonLoader.x64.zip" -o loader.zip
+          echo "${{ matrix.sha256 }}  loader.zip" | sha256sum -c -
+          unzip -q loader.zip 'MelonLoader/net6/*' -d .local
+      - run: dotnet build BowConditionHUD.csproj -c Release
+      - run: dotnet run --project tests -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BowConditionHUD-ML-${{ matrix.loader }}
+          path: bin/Release/net6.0/BowConditionHUD.dll
+          if-no-files-found: error
