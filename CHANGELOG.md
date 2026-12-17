@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — Unreleased
+
+- Target Survival 2.61 and explicitly hide the overlay while the actions radial is open.
+- Added a radial menu test and metadata check. Windows gameplay validation pending.
+
 ## 0.1.0 — Unreleased
 
 - Added an equipped bow condition label and proportional bar with three color bands.

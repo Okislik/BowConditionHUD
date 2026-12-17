@@ -4,7 +4,7 @@ namespace BowConditionHUD;
 
 internal sealed class GameReader
 {
-    private readonly Func<object?, object?> mainMenu, loading, paused, options, hudVisible,
+    private readonly Func<object?, object?> mainMenu, loading, paused, options, radial, hudVisible,
         getHud, nonRadialOverlay, getPlayer, heldItem, bowComponent, condition;
     private readonly Func<object?, object?>? overlay;
     private readonly Func<object?, bool> alive;
@@ -24,6 +24,7 @@ internal sealed class GameReader
         loading = Call(ui, "IsPanelLoadingEnabledOrLoading");
         paused = Call(ui, "IsPanelEnabled", game("Panel_PauseMenu"));
         options = Call(ui, "IsPanelEnabled", game("Panel_OptionsMenu"));
+        radial = Call(ui, "IsPanelEnabled", game("Panel_ActionsRadial"));
         hudVisible = Call(ui, "IsPanelEnabled", hud);
         getHud = Call(ui, "GetPanel", hud);
         nonRadialOverlay = Call(hud, "IsNonRadialOverlayActive");
@@ -39,7 +40,7 @@ internal sealed class GameReader
     public Reading? Read()
     {
         if (mainMenu(null) is not false || loading(null) is not false ||
-            paused(null) is not false || options(null) is not false ||
+            paused(null) is not false || options(null) is not false || radial(null) is not false ||
             overlay?.Invoke(null) is true || hudVisible(null) is not true) return null;
 
         var hud = getHud(null);

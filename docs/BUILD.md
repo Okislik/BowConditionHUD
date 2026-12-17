@@ -61,7 +61,8 @@ The check reads names only. Confirm signatures locally, update bindings and test
 
 ## Источники / References
 
-- [SelectingBad](https://github.com/gizlikodlar/SelectingBad/blob/HEAD/src/SelectingBadMod.cs) — held gear and bow component.
+- [SelectingBad](https://github.com/gizlikodlar/SelectingBad/blob/b8ea26c4e14364b9f4384b40d073a0e5c4000db4/src/SelectingBadMod.cs) — held gear, bow component and normalized condition on 2.61.
+- [SmartRadialMenu](https://github.com/gizlikodlar/SmartRadialMenu/blob/ecba7bd73a9f8b5afd8db2ce890f573208fcebe0/src/RadialMod.cs) — actions radial panel on 2.61.
 - [GearInfo](https://github.com/HAHAYOUDEAD/GearInfo/blob/HEAD/vs/src/InfoHarvester.cs) — normalized condition scale.
 - [Status Rate HUD](https://github.com/SuzyQrious/StatusRate-Hud/blob/HEAD/StatusRateHud.cs) — HUD visibility and IMGUI usage.
 - [Architect](https://github.com/HAHAYOUDEAD/Architect/blob/HEAD/vs/src/UnbreakablePatches.cs) — optional overlay flag.

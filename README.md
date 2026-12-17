@@ -6,7 +6,7 @@
 
 Мод для The Long Dark на Windows x64. Когда в руках лук, на HUD появляются **ЛУК  82%** и тонкая полоска. Значение берётся из игрового метода `GetNormalizedCondition()` до 20 раз в секунду. Полоска показывает полученную долю, текст отбрасывает дробную часть процента. Нет подсчёта выстрелов, записи в сохранения или правок механики игры.
 
-**Экспериментальная версия 0.1.0.** [Объявление Steam](https://steamcommunity.com/app/305620/announcements/) указывает Survival 2.61 (191146). В [каталоге модов](https://tldmods.net/) пока указаны 2.60 и MelonLoader 0.7.2. Компиляция также проверена с [0.7.3](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3). Работа в игре пока не подтверждена. Версию своей игры сверьте в главном меню.
+**Экспериментальная версия 0.1.1.** Целевая версия — [Survival 2.61 (191146)](https://steamcommunity.com/app/305620/announcements/) с MelonLoader 0.7.2. Компиляция также проверена с [0.7.3](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3). Работа в игре пока не подтверждена. Версию своей игры сверьте в главном меню.
 
 ### Установка и удаление
 
@@ -42,7 +42,7 @@ Language = "ru"
 
 BowConditionHUD adds a small **BOW  82%** label and a slim bar to The Long Dark on Windows x64. It reads the held bow's `GetNormalizedCondition()` up to 20 times per second. The bar uses the raw fraction. Text shows whole percentages rounded down. Green starts at 70%, yellow at 30%, and red covers lower values. The overlay should hide in menus, when the player is unavailable or when the bow is put away. No shot counting, save edits or gameplay patches.
 
-**Experimental 0.1.0.** [Steam](https://steamcommunity.com/app/305620/announcements/) lists Survival 2.61 (191146). [TLD Modlist](https://tldmods.net/) still lists 2.60 with MelonLoader 0.7.2. Compilation also passed with 0.7.3. Windows gameplay is unverified.
+**Experimental 0.1.1.** Targets [Survival 2.61 (191146)](https://steamcommunity.com/app/305620/announcements/) with MelonLoader 0.7.2. Compilation also passed with 0.7.3. Windows gameplay is unverified.
 
 1. Install [MelonLoader x64](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2), launch once to the main menu and exit.
 2. Copy only `BowConditionHUD.dll` from a release or [local build](docs/BUILD.md) into `Mods` next to `tld.exe`. Replace the previous DLL with the game closed.

@@ -20,8 +20,8 @@ git push -u origin main
 For subsequent updates, commit the changes, push main and wait for CI. Use a fresh tag matching the project version.
 
 ```sh
-git tag -a v0.1.0 -m "BowConditionHUD 0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "BowConditionHUD 0.1.1"
+git push origin v0.1.1
 ```
 
 Откройте Releases → Draft a new release. Выберите тег, скопируйте описание версии из CHANGELOG.md, укажите версии игры и загрузчика. Прикрепите только `BowConditionHUD.dll` из проверенной сборки. Проверьте черновик перед публикацией. Не добавляйте `.local`, файлы игры или архив загрузчика.

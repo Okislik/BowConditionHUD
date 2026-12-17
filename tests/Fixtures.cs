@@ -24,6 +24,7 @@ public static class GameManager
 }
 
 public class Panel_PauseMenu { }
+public class Panel_ActionsRadial { }
 public class Panel_OptionsMenu { }
 public class Panel_HUD : UnityObject
 {

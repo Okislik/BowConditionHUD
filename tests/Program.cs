@@ -51,7 +51,7 @@ item.m_BowItem = new();
 Check(game.Read()?.Fraction == .82f, "equip");
 item.Value = .77f;
 Check(game.Read()?.Fraction == .77f, "condition change");
-foreach (var panel in new[] { typeof(Panel_PauseMenu), typeof(Panel_OptionsMenu) })
+foreach (var panel in new[] { typeof(Panel_PauseMenu), typeof(Panel_OptionsMenu), typeof(Panel_ActionsRadial) })
 {
     Enabled.Add(panel);
     Check(game.Read() == null, panel.Name);

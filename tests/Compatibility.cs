@@ -50,6 +50,7 @@ internal static class Compatibility
         Require(game, "Il2Cpp.Panel_HUD", "IsNonRadialOverlayActive");
         Require(game, "Il2Cpp.Panel_PauseMenu");
         Require(game, "Il2Cpp.Panel_OptionsMenu");
+        Require(game, "Il2Cpp.Panel_ActionsRadial");
         Require(game, "Il2Cpp.PlayerManager", "m_ItemInHands");
         Require(game, "Il2Cpp.GearItem", "m_BowItem", "GetNormalizedCondition");
         Require(core, "UnityEngine.Object", "op_Implicit");
